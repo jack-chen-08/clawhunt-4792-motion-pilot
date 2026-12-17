@@ -49,5 +49,5 @@ PASS  sample_000606 时长 ≥10s（实际 66.0s）
 PASS  sample_000606 long 档 ≥60s（实际 66.0s）
 PASS  sample_000606 metadata duration 与实际一致（meta=66 real=66.0）
 PASS  sample_000606 metadata resolution 写法一致
-INFO  6 组 mp4 合计 67.4 MB
+INFO  6 组 mp4 合计 25.8 MB
 RESULT: PASS
