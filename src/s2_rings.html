@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>s2 rings</title>
+<style>html,body{margin:0;background:#101418;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const DUR=16000;
+const TAU=Math.PI*2;
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const palette=['#f2e8cf','#ff5d4d','#3ec6c1','#f7b32b','#7b6cf6'];
+function dotGrid(t){for(let i=0;i<32;i++)for(let j=0;j<18;j++){
+  const d=Math.hypot(i-16,j-9), r=2+2*Math.sin(t/900-d*0.5)*seg(t,0,1200);
+  x.beginPath();x.arc(i*60+30,j*60+30,Math.max(0.6,r),0,TAU);
+  x.fillStyle=`rgba(242,232,207,${0.10+0.10*Math.cos(d*0.4-t/700)})`;x.fill();}}
+function rings(t){
+  const cx=960,cy=540;
+  for(let k=0;k<7;k++){
+    const p=ease(seg(t,k*260,k*260+1800));
+    if(p<=0)continue;
+    const R=(170+k*88)*p;
+    const arc=0.35+0.65*Math.abs(Math.sin(t/1400+k*0.9));
+    x.beginPath();x.arc(cx,cy,R,t/1600+k*0.4,t/1600+k*0.4+TAU*arc);
+    x.lineWidth=10+6*Math.sin(t/800+k);x.strokeStyle=palette[k%palette.length];x.globalAlpha=0.85;x.stroke();
+    x.beginPath();x.arc(cx,cy,R,t/1600+k*0.4+TAU*arc+0.6,t/1600+k*0.4+TAU*arc+1.1);
+    x.lineWidth=2;x.strokeStyle="rgba(242,232,207,.35)";x.stroke();x.globalAlpha=1;
+  }
+  // orbiting nodes
+  for(let k=0;k<5;k++){
+    const a=t/700+k*1.26, R=170+k*88;
+    x.beginPath();x.arc(cx+Math.cos(a)*R,cy+Math.sin(a)*R,14,0,TAU);
+    x.fillStyle=palette[(k+2)%palette.length];x.fill();
+  }
+  // center label
+  x.font="800 58px 'DejaVu Sans',sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.fillStyle="#f2e8cf";const n=Math.floor(seg(t,0,DUR)*100);x.fillText(String(n).padStart(3,'0'),cx,cy-8);
+  x.font="600 24px 'DejaVu Sans',sans-serif";x.fillStyle="#ff5d4d";x.fillText("PROGRESS / RINGS",cx,cy+44);
+}
+function render(t){x.fillStyle="#101418";x.fillRect(0,0,1920,1080);dotGrid(t);rings(t);
+  const p=seg(t,0,600);x.fillStyle="#101418";x.fillRect(0,1080-18*p,1920,18);
+  x.fillStyle="#ff5d4d";x.fillRect(0,1080-18*p,1920*p,10);}
+window.__DUR=DUR;window.__seek=function(ms){render(ms)};
+render(0);
+</script></body></html>

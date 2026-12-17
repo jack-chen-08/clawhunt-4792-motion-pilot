@@ -1,0 +1,9 @@
+2026-12-17 15:16:40 [done] sample_000602 short 16s frames=384 shot=14.9s enc=2.4s total=17.4s 1920x1080 24.0fps dur=16.0 size=5.05MB -> OK
+2026-12-17 15:16:40 ALL DONE
+2026-12-17 15:17:04 [done] sample_000601 short 12s frames=288 shot=9.9s enc=1.4s total=11.4s 1920x1080 24.0fps dur=12.0 size=0.64MB -> OK
+2026-12-17 15:17:22 [done] sample_000602 short 16s frames=384 shot=16.1s enc=2.1s total=18.4s 1920x1080 24.0fps dur=16.0 size=5.05MB -> OK
+2026-12-17 15:17:56 [done] sample_000603 mid 32s frames=768 shot=30.5s enc=3.4s total=34.0s 1920x1080 24.0fps dur=32.0 size=1.05MB -> OK
+2026-12-17 15:18:33 [done] sample_000604 mid 40s frames=960 shot=32.6s enc=4.1s total=36.8s 1920x1080 24.0fps dur=40.0 size=1.39MB -> OK
+2026-12-17 15:20:15 [done] sample_000605 long 62s frames=1488 shot=89.8s enc=11.7s total=101.6s 1920x1080 24.0fps dur=62.0 size=56.71MB -> OK
+2026-12-17 15:21:18 [done] sample_000606 long 66s frames=1584 shot=56.0s enc=7.0s total=63.1s 1920x1080 24.0fps dur=66.0 size=2.55MB -> OK
+2026-12-17 15:21:18 ALL DONE

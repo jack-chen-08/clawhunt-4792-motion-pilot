@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>s6 scenes</title>
+<style>html,body{margin:0;background:#0a0a0a;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const DUR=66000;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const E=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const SC=[[0,15000,"A","BOLD GRID"], [15000,31000,"B","TYPE STACK"], [31000,47000,"C","COLOR WASH"], [47000,58000,"D","SHAPE MORPH"], [58000,66000,"E","END CARD"]];
+function sceneA(lt,t){ // grid tiles flipping
+  const n=12;const cell=1920/n;
+  for(let i=0;i<n;i++)for(let j=0;j<7;j++){
+    const p=E(seg(lt,(i+j)*260,(i+j)*260+1400));
+    const w=cell*0.86*p, h=(1080/7)*0.86*p;
+    x.fillStyle=((i+j)%2)?`rgba(255,93,77,${0.15+0.5*p})`:`rgba(242,232,207,${0.10+0.45*p})`;
+    x.fillRect(i*cell+cell*0.07+(cell*0.86-w)/2, j*(1080/7)+(1080/7)*0.14, w,h);
+  }
+  x.fillStyle="#f4efe2";x.font="900 130px 'DejaVu Sans',sans-serif";x.textAlign="center";
+  x.globalAlpha=E(seg(lt,1800,3600));x.fillText("BOLD GRID",960,560);x.globalAlpha=1;
+}
+function sceneB(lt,t){ // type stack lines sliding
+  x.fillStyle="#0a0a0a";x.fillRect(0,0,1920,1080);
+  const lines=["TYPE","TYPE STACK","TYPE STACK 2026"];
+  lines.forEach((s,i)=>{
+    const p=E(seg(lt,i*900,i*900+1600));
+    x.save();x.translate(960,300+i*220);x.scale(0.6+0.4*p,0.6+0.4*p);
+    x.globalAlpha=p;x.textAlign="center";x.font=`900 ${i===0?200:i===1?150:110}px 'DejaVu Sans',sans-serif`;
+    x.fillStyle=i===1?"#ff5d4d":"#f4efe2";x.fillText(s,0,0);x.restore();x.globalAlpha=1;
+  });
+  x.strokeStyle="rgba(255,93,77,.8)";x.lineWidth=6;const w=1400*E(seg(lt,1200,3200));x.beginPath();x.moveTo(960-w/2,900);x.lineTo(960+w/2,900);x.stroke();
+}
+function sceneC(lt,t){ // color wash circles
+  const cols=["#1b1b3a","#ff5d4d","#3ec6c1","#f7b32b","#7b6cf6","#121212"];
+  cols.forEach((cl,i)=>{
+    const p=E(seg(lt,i*700,i*700+2600));
+    x.beginPath();x.arc(960+Math.cos(i*1.2+lt/4000)*i*90, 540+Math.sin(i*1.7+lt/5000)*i*60, 60+i*130*p, 0, 7);
+    x.fillStyle=cl;x.globalAlpha=0.55;x.fill();x.globalAlpha=1;
+  });
+  x.fillStyle="#f4efe2";x.font="900 110px 'DejaVu Sans',sans-serif";x.textAlign="center";x.fillText("COLOR WASH",960,570);
+}
+function sceneD(lt,t){ // shape morph: square -> circle -> triangle
+  const shapes=[(r)=>x.rect(-r,-r,2*r,2*r),(r)=>x.arc(0,0,r,0,7),(r)=>x.moveTo(0,-r*1.2),];
+  for(let k=0;k<3;k++){
+    const p=E(seg(lt,k*1300,k*1300+1600));if(p<=0)continue;
+    x.save();x.translate(480+k*480,540);x.rotate(lt/3000+k);
+    x.beginPath();const r=90+70*p;
+    if(k===0)x.rect(-r,-r,r*2,r*2);
+    if(k===1)x.arc(0,0,r,0,7);
+    if(k===2){x.moveTo(0,-r*1.2);x.lineTo(r*1.1,r*0.9);x.lineTo(-r*1.1,r*0.9);x.closePath();}
+    x.fillStyle=["#ff5d4d","#3ec6c1","#f7b32b"][k];x.fill();x.restore();
+  }
+  x.fillStyle="#f4efe2";x.font="800 72px 'DejaVu Sans',sans-serif";x.textAlign="center";x.fillText("SHAPE MORPH",960,940);
+}
+function sceneE(lt,t){ // end card
+  x.fillStyle="#0a0a0a";x.fillRect(0,0,1920,1080);
+  const p=E(seg(lt,0,1200));
+  x.globalAlpha=p;x.fillStyle="#f4efe2";x.font="900 160px 'Noto Sans CJK SC','DejaVu Sans',sans-serif";x.textAlign="center";x.fillText("动效",960,480);
+  x.font="800 88px 'DejaVu Sans',sans-serif";x.fillStyle="#ff5d4d";x.fillText("MOTION GRAPH",960,600);
+  x.font="600 34px 'DejaVu Sans',sans-serif";x.fillStyle="rgba(244,239,226,.7)";x.fillText("source code + rendered mp4  ·  1920×1080 · 24 fps · 66 s",960,690);x.globalAlpha=1;
+}
+function render(t){
+  x.fillStyle="#0a0a0a";x.fillRect(0,0,1920,1080);
+  const sc=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];const lt=t-sc[0];
+  // transition wipe
+  const tp=seg(lt,0,700);
+  if(sc[2]==="A")sceneA(lt,t); else if(sc[2]==="B")sceneB(lt,t); else if(sc[2]==="C")sceneC(lt,t); else if(sc[2]==="D")sceneD(lt,t); else sceneE(lt,t);
+  if(tp<1&&t>0){x.fillStyle=`rgba(0,0,0,${1-tp})`;x.fillRect(0,0,1920,1080);}
+  // id badge
+  x.fillStyle="rgba(244,239,226,.55)";x.font="600 24px 'DejaVu Sans',sans-serif";x.textAlign="left";
+  x.fillText("SCENE "+sc[2]+"  ·  "+sc[3]+"  ·  "+(lt/1000).toFixed(1)+"s",60,72);
+}
+window.__DUR=DUR;window.__seek=function(ms){render(ms)};
+render(0);
+</script></body></html>

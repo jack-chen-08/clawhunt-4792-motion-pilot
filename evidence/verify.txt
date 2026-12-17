@@ -1,0 +1,53 @@
+PASS  metadata.jsonl 有 6 行（实际 6）
+PASS  sample_id 唯一
+PASS  sample_id 全部落在本单号段 sample_000601–000800
+PASS  sample_000601 必填字段齐（缺：无）
+PASS  sample_000601 video 与 project 文件都存在
+PASS  sample_000601 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000601 帧率 ≥24fps（实际 24.0）
+PASS  sample_000601 时长 ≥10s（实际 12.0s）
+PASS  sample_000601 short 档 10–30s（实际 12.0s）
+PASS  sample_000601 metadata duration 与实际一致（meta=12 real=12.0）
+PASS  sample_000601 metadata resolution 写法一致
+PASS  sample_000602 必填字段齐（缺：无）
+PASS  sample_000602 video 与 project 文件都存在
+PASS  sample_000602 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000602 帧率 ≥24fps（实际 24.0）
+PASS  sample_000602 时长 ≥10s（实际 16.0s）
+PASS  sample_000602 short 档 10–30s（实际 16.0s）
+PASS  sample_000602 metadata duration 与实际一致（meta=16 real=16.0）
+PASS  sample_000602 metadata resolution 写法一致
+PASS  sample_000603 必填字段齐（缺：无）
+PASS  sample_000603 video 与 project 文件都存在
+PASS  sample_000603 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000603 帧率 ≥24fps（实际 24.0）
+PASS  sample_000603 时长 ≥10s（实际 32.0s）
+PASS  sample_000603 mid 档 30–60s（实际 32.0s）
+PASS  sample_000603 metadata duration 与实际一致（meta=32 real=32.0）
+PASS  sample_000603 metadata resolution 写法一致
+PASS  sample_000604 必填字段齐（缺：无）
+PASS  sample_000604 video 与 project 文件都存在
+PASS  sample_000604 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000604 帧率 ≥24fps（实际 24.0）
+PASS  sample_000604 时长 ≥10s（实际 40.0s）
+PASS  sample_000604 mid 档 30–60s（实际 40.0s）
+PASS  sample_000604 metadata duration 与实际一致（meta=40 real=40.0）
+PASS  sample_000604 metadata resolution 写法一致
+PASS  sample_000605 必填字段齐（缺：无）
+PASS  sample_000605 video 与 project 文件都存在
+PASS  sample_000605 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000605 帧率 ≥24fps（实际 24.0）
+PASS  sample_000605 时长 ≥10s（实际 62.0s）
+PASS  sample_000605 long 档 ≥60s（实际 62.0s）
+PASS  sample_000605 metadata duration 与实际一致（meta=62 real=62.0）
+PASS  sample_000605 metadata resolution 写法一致
+PASS  sample_000606 必填字段齐（缺：无）
+PASS  sample_000606 video 与 project 文件都存在
+PASS  sample_000606 分辨率 1920x1080（实际 1920x1080）
+PASS  sample_000606 帧率 ≥24fps（实际 24.0）
+PASS  sample_000606 时长 ≥10s（实际 66.0s）
+PASS  sample_000606 long 档 ≥60s（实际 66.0s）
+PASS  sample_000606 metadata duration 与实际一致（meta=66 real=66.0）
+PASS  sample_000606 metadata resolution 写法一致
+INFO  6 组 mp4 合计 67.4 MB
+RESULT: PASS

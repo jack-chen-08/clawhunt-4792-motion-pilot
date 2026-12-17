@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>s5 wave</title>
+<style>html,body{margin:0;background:#060d0c;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const DUR=62000;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const seg=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const COLS=64,ROWS=36;
+function field(t,phase){ // returns array of {x,y,r,hue}
+  const pts=[];const tsec=t/1000;
+  for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){
+    const u=i/(COLS-1), v=j/(ROWS-1);
+    const cx=(u-0.5)*2, cy=(v-0.5)*2;
+    const d=Math.hypot(cx,cy);
+    const w1=Math.sin(d*9 - tsec*2.2 + phase);
+    const w2=Math.sin(cx*4 + tsec*1.1)*Math.cos(cy*5 - tsec*0.9);
+    const amp=0.5+0.5*Math.sin(tsec*0.5+phase);
+    const z=(w1*0.6+w2*0.4)*amp;
+    pts.push({i,j,z,d});
+  }
+  return pts;
+}
+function render(t){
+  const tsec=t/1000;
+  // background gradient shift per scene
+  const scene=Math.min(5,Math.floor(tsec/10));
+  const bgs=[["#060d0c","#0b1f1b"],["#0a0714","#161033"],["#120a06","#2a1608"],["#06101a","#0a2440"],["#100610","#2a0a24"],["#050d0a","#08231c"]];
+  const g=x.createLinearGradient(0,0,0,1080);g.addColorStop(0,bgs[scene][0]);g.addColorStop(1,bgs[scene][1]);
+  x.fillStyle=g;x.fillRect(0,0,1920,1080);
+  const phase=scene*1.37;
+  const pts=field(t,phase);
+  const palette=[["#3ec6c1","#7ff0d8"],["#a78bfa","#e9d5ff"],["#ffb86b","#ffe6b3"],["#60a5fa","#bfdbfe"],["#f472b6","#fbcfe8"],["#34d399","#bbf7d0"]][scene];
+  for(const p of pts){
+    const px=140+p.i*(1640/(COLS-1));
+    const py=140+p.j*(800/(ROWS-1)) + p.z*70;
+    const r=4+Math.abs(p.z)*13;
+    const a=0.25+0.55*Math.abs(p.z);
+    x.beginPath();x.arc(px,py,r,0,7);
+    x.fillStyle=hexA(palette[0],a);x.fill();
+    if(p.z>0.55){x.beginPath();x.arc(px,py,r*2.6,0,7);x.fillStyle=hexA(palette[1],a*0.14);x.fill();}
+  }
+  // title per scene
+  const titles=["WAVE FIELD / I","RIPPLE / II","THERMAL / III","TIDE / IV","BLOOM / V","FIELD LOCK / VI"];
+  x.textAlign="left";x.font="800 64px 'Noto Sans CJK SC','DejaVu Sans',sans-serif";x.fillStyle="#e8fff9";x.fillText(titles[scene],140,96);
+  x.font="500 26px 'DejaVu Sans',sans-serif";x.fillStyle=hexA(palette[0],0.8);
+  x.fillText("64 × 36 lattice · 2304 nodes · 24 fps · frame-by-frame deterministic",140,138);
+  // bottom progress
+  x.fillStyle="rgba(255,255,255,.08)";x.fillRect(140,1010,1640,6);x.fillStyle=palette[0];x.fillRect(140,1010,1640*(t/DUR),6);
+  x.font="600 22px 'DejaVu Sans',sans-serif";x.fillStyle="rgba(232,255,249,.6)";x.fillText((t/1000).toFixed(1)+"s / 62.0s",140,1062);
+}
+function hexA(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
+window.__DUR=DUR;window.__seek=function(ms){render(ms)};
+render(0);
+</script></body></html>
